@@ -32,55 +32,24 @@
     vice.url = "github:splitshotz/Vice";
     nixcord.url = "github:4evy/nixcord";
   };
-  outputs = { self, nixpkgs, home-manager, nix-flatpak, spicetify-nix, nixcord, vice, eacnix, luciole, dux-greeter, dms, nur, ... }@inputs:
+
+  outputs = { self, nixpkgs, ... }@inputs:
   let
     system = "x86_64-linux";
-  in {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+    mkHost = hostName: nixpkgs.lib.nixosSystem {
       inherit system;
       specialArgs = {
         inherit inputs;
       };
-        modules = [
-           ({ ... }: {
-             nixpkgs.overlays = [
-               inputs.nur.overlays.default
-             ];
-           })
-          ./core/hw.nix
-          ./core/services.nix
-          ./core/network.nix
-          ./core/appimage.nix
-          ./core/audio.nix
-          ./core/users.nix
-          ./core/fortnite.nix
-          ./core/desktop.nix
-          ./core/timelocale.nix
-          #./core/portals.nix
-          ./core/packages.nix
-          ./core/boot.nix
-          ./core/fonts.nix
-          ./hardware-configuration.nix
-          eacnix.nixosModules.default
-          inputs.spicetify-nix.nixosModules.default
-          nix-flatpak.nixosModules.nix-flatpak
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = {
-              inherit inputs;
-            };
-            home-manager.users.cola = {
-              imports = [
-                ./colahome/cola.nix
-              ];
-            };
-            home-manager.sharedModules = [
-              inputs.nixcord.homeModules.nixcord
-            ];
-          }
-        ];
-     };
+      modules = [
+        ./hosts/${hostName}
+      ];
+    };
+    desktop = mkHost "desktop";
+  in {
+    nixosConfigurations.desktop = desktop;
+    nixosConfigurations.laptop = mkHost "laptop";
+    # Current hostname is still nixos until the first switch to this flake.
+    nixosConfigurations.nixos = desktop;
   };
 }

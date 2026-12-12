@@ -10,6 +10,7 @@
     kitty
     ghostty
     grayjay
+    code-cursor
     disktui
     woeusb-ng
     r2modman
