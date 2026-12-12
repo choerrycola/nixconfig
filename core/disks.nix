@@ -1,6 +1,6 @@
 { config, ... }:
 
-#//Put your extra hard drives here
+#//Put your extra drives here with "sudo blkid"
 
 {
   #fileSystems."" = {

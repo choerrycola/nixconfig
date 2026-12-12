@@ -7,7 +7,7 @@
     config = {
       cosmic = {
         default = [ "cosmic" ];
-        "org.freedesktop.impl.portal.FileChooser" = [ "luciole" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "cosmic" ];
       };
 
       umbriel = {
