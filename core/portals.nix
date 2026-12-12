@@ -1,10 +1,19 @@
-{ ... }:
+{ config, ... }:
 
 {
   xdg.portal = {
     enable = true;
-    config.common = {
-      "org.freedesktop.impl.portal.FileChooser" = [ "luciole" ];
+
+    config = {
+      cosmic = {
+        default = [ "cosmic" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "luciole" ];
+      };
+
+      umbriel = {
+        default = [ "umbriel" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "luciole" ];
+      };
     };
   };
 }

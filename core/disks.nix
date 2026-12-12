@@ -1,8 +1,10 @@
 { config, ... }:
 
+#//Put your extra hard drives here
+
 {
-  fileSystems."/mnt/bigdrive" = {
-    device = "/dev/disk/by-uuid/f129ad30-f27a-4f83-bfb7-b2e651e7fb8f";
-    fsType = "ext4";
-  };
+  #fileSystems."" = {
+    #device = "/dev/disk/by-uuid/";
+    #fsType = "";
+  #};
 }
